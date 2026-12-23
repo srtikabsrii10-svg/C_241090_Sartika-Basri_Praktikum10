@@ -1,4 +1,4 @@
-package com.veltix.praktikum07
+package com.veltix.praktikum10
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

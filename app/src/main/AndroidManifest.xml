@@ -15,6 +15,10 @@
         android:theme="@style/Theme.Praktikum07">
 
         <activity
+            android:name=".RiwayatActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".DetailActivity"
             android:exported="false" />
 

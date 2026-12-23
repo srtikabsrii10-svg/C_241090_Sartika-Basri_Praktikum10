@@ -1,4 +1,4 @@
-package com.veltix.praktikum07
+package com.veltix.praktikum10
 import android.content.Context
 import android.util.Log
 import okhttp3.OkHttpClient

@@ -1,5 +1,5 @@
-package com.veltix.praktikum07
 
+package com.veltix.praktikum10
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -36,4 +36,12 @@ interface FilmApi {
 
     @POST("auth/member/logout")
     suspend fun logout(): Response<Unit>
+
+    // Riwayat aktivitas member
+    @GET("member/activities")
+    suspend fun getActivities(
+        @Query("limit") limit: Int,
+        @Query("offset") offset: Int,
+        @Query("action") action: String? = null
+    ): ApiResponse<AktivitasListData>
 }

@@ -1,5 +1,5 @@
 
-package com.veltix.praktikum07
+package com.veltix.praktikum10
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

@@ -1,4 +1,4 @@
-package com.veltix.praktikum07
+package com.veltix.praktikum10
 
 import android.content.Intent
 import android.os.Bundle

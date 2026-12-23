@@ -1,4 +1,4 @@
-package com.veltix.praktikum07
+package com.veltix.praktikum10
 
 import android.os.Bundle
 import android.util.Log

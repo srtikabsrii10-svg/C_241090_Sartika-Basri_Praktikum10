@@ -1,4 +1,4 @@
-package com.veltix.praktikum07
+package com.veltix.praktikum10
 
 import java.io.IOException
 import org.json.JSONArray
@@ -32,8 +32,8 @@ class FilmRepository(
     suspend fun getFilm(id: Int): ApiResult<Film> {
         return try {
             val response = filmApi.getFilm(id)
-
             val film = response.data
+
             if (!response.success || film == null) {
                 ApiResult.Error(response.message)
             } else {
@@ -63,6 +63,30 @@ class FilmRepository(
         }
     }
 
+    // Mengambil riwayat aktivitas member
+    suspend fun getActivities(
+        action: String? = null
+    ): ApiResult<AktivitasListData> {
+        return try {
+            val response = filmApi.getActivities(
+                limit = 20,
+                offset = 0,
+                action = action
+            )
+
+            val data = response.data
+            if (!response.success || data == null) {
+                ApiResult.Error(response.message)
+            } else {
+                ApiResult.Success(data)
+            }
+        } catch (e: HttpException) {
+            makeHttpError(e)
+        } catch (e: IOException) {
+            ApiResult.Error("Koneksi bermasalah. Periksa internet lalu coba lagi.")
+        }
+    }
+
     private fun makeHttpError(e: HttpException): ApiResult.Error {
         val code = e.code()
         val body = e.response()?.errorBody()?.string()
@@ -74,7 +98,8 @@ class FilmRepository(
         val message = when (code) {
             401 -> "Sesi berakhir. Silakan masuk kembali."
             404 -> "Data tidak ditemukan."
-            422 -> firstValidationMessage(body) ?: "Data yang dimasukkan tidak valid."
+            422 -> firstValidationMessage(body)
+                ?: "Data yang dimasukkan tidak valid."
             429 -> retrySeconds?.let {
                 "Terlalu banyak permintaan. Coba lagi dalam $it detik."
             } ?: "Terlalu banyak permintaan. Coba lagi nanti."

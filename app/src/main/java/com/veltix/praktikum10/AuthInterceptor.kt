@@ -1,4 +1,4 @@
-    package com.veltix.praktikum07
+    package com.veltix.praktikum10
 
     import okhttp3.Interceptor
     import okhttp3.Response

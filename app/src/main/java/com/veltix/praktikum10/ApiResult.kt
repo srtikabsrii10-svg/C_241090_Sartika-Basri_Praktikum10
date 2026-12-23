@@ -1,4 +1,4 @@
-package com.veltix.praktikum07
+package com.veltix.praktikum10
 
 sealed class ApiResult<out T> {
     data class Success<T>(val data: T) : ApiResult<T>()

@@ -1,4 +1,4 @@
-package com.veltix.praktikum07
+package com.veltix.praktikum10
 
 import android.content.Intent
 import android.os.Bundle
@@ -26,6 +26,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnSearch: Button
     private lateinit var btnLoad: Button
     private lateinit var btnLogout: Button
+    private lateinit var btnRiwayat: Button
 
     private val films = mutableListOf<Film>()
     private lateinit var session: SessionManager
@@ -53,6 +54,7 @@ class MainActivity : AppCompatActivity() {
         btnSearch = findViewById(R.id.btnSearch)
         btnLoad = findViewById(R.id.btnLoad)
         btnLogout = findViewById(R.id.btnLogout)
+        btnRiwayat = findViewById(R.id.btnRiwayat)
 
         adapter = FilmAdapter(this, films)
 
@@ -61,7 +63,6 @@ class MainActivity : AppCompatActivity() {
 
         tvSession.text = "Masuk sebagai ${session.name()}"
 
-        // Membuka detail berdasarkan ID asli film.
         listView.setOnItemClickListener { _, _, position, _ ->
             val film = films[position]
 
@@ -82,6 +83,13 @@ class MainActivity : AppCompatActivity() {
 
         btnLogout.setOnClickListener {
             logout()
+        }
+
+        // Membuka halaman riwayat aktivitas
+        btnRiwayat.setOnClickListener {
+            startActivity(
+                Intent(this, RiwayatActivity::class.java)
+            )
         }
 
         lifecycleScope.launch {

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.veltix.praktikum07"
+    namespace = "com.veltix.praktikum10"
     compileSdk {
         version = release(37)
     }
@@ -14,7 +14,7 @@ android {
 
 
     defaultConfig {
-        applicationId = "com.veltix.praktikum07"
+        applicationId = "com.veltix.praktikum10"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
